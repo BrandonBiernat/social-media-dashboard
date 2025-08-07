@@ -1,0 +1,93 @@
+/* Text/Password styles */
+#text-input {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    position: relative;
+}
+
+.input {
+    padding: .5rem;
+    font-size: 1rem;
+    background-color: #eaeaea;
+    color: #000000;
+    border: none;
+    border-radius: 5px;
+    height: 1.5rem;
+    outline: none;
+    
+    &&:focus {
+        box-shadow: -6px 6px 0px -2px #00c603, 6px 6px 0px -10px #00c603;
+        transition: box-shadow 0.3s;
+    }
+}
+
+.password-icon {
+    display: flex;
+    justify-content: center;
+    border-radius: 15px;
+    padding: .5rem .75rem;
+    width: .5rem;
+    cursor: pointer;
+
+    &&:hover {
+        background-color: #eaeaea;
+        transition: 0.3s;
+    }
+}
+
+/* Checkbox styles */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 1.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  left: 0;
+  height: 1rem;
+  width: 1rem;
+  background-color: #eee;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+  background-color: #eaeaea;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: #00c603;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.checkbox-container .checkmark:after {
+  left: 5px;
+  top: 2px;
+  width: 2.5px;
+  height: 7px;
+  border: .25px solid white;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
