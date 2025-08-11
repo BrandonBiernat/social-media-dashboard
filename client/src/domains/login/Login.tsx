@@ -1,8 +1,9 @@
 import blenderLogo from '../../assets/blender-icon-logo.png';
 import './Login.css';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useCallback, useState, type ChangeEvent } from 'react';
 import { Button, Checkbox, TextInput } from '../../components';
+import supabase from '../../config/auth';
 
 export const Login = () => {
     const [email, setEmail] = useState<string>('');
@@ -18,7 +19,12 @@ export const Login = () => {
     }, []);
 
     const handleLoginClick = useCallback(() => {
-
+        supabase.auth.signInWithPassword({
+            email: email,
+            password: password,
+        })
+        .then(() => <Navigate to='/test' replace />)
+        .catch((error) => console.error(error));
     }, []);
 
     const handleRememberUser = useCallback(() => {
@@ -68,4 +74,3 @@ export const Login = () => {
         </div>
     );
 }
-

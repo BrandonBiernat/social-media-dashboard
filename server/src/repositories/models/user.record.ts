@@ -1,4 +1,8 @@
 export interface UserRecord {
-    id: number;
-    name: string;
+    uuid: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    phoneNumber: string;
+    password: string;
 }

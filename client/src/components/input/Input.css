@@ -1,5 +1,9 @@
 /* Text/Password styles */
 #text-input {
+  text-align: left;
+}
+
+.text-input {
     display: flex;
     align-items: center;
     gap: .25rem;
@@ -20,6 +24,16 @@
         box-shadow: -6px 6px 0px -2px #00c603, 6px 6px 0px -10px #00c603;
         transition: box-shadow 0.3s;
     }
+}
+
+.error {
+  border: 1px solid red;
+  background-color: #ffe5e5;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.8rem;
 }
 
 .password-icon {
